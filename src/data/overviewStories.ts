@@ -16,11 +16,11 @@ export const portfolioSections = [
 ]
 
 export const selectedProjects = [
-  { title: 'Geomate', detail: '직접 조작하며 배우는 도형 학습', role: '학생 UI/UX · API 연동 · 태블릿 QA', period: '2026.10 — 11', cover: '/images/projects/geomate/geomate-cover.png', page: 5, href: '#/projects/geomate', question: '학습을 나갔다 돌아와도 같은 생각을 이어갈 수 있을까?' },
-  { title: 'Dodam', detail: '선택을 돕는 금융 코칭', role: 'Frontend · UX 흐름 · API 연동', period: '2026.08 — 09', cover: '/images/projects/dodam/dodam-cover.jpg', page: 9, href: '#/projects/dodam', question: '사용자가 자신의 상태를 이해하고 다음 행동을 고를 수 있을까?' },
+  { title: 'Geomate', detail: '직접 조작하며 배우는 도형 학습', role: '학생 UI/UX · API 연동 · 태블릿 QA', period: '2026.10 — 11', cover: '/images/projects/geomate/geomate-cover.png', page: 5, href: '#/projects/geomate', awarded: true, question: '학습을 나갔다 돌아와도 같은 생각을 이어갈 수 있을까?' },
+  { title: 'Dodam', detail: '선택을 돕는 금융 코칭', role: 'Frontend · UX 흐름 · API 연동', period: '2026.08 — 09', cover: '/images/projects/dodam/dodam-cover.jpg', page: 9, href: '#/projects/dodam', awarded: true, question: '사용자가 자신의 상태를 이해하고 다음 행동을 고를 수 있을까?' },
   { title: 'Projectree', detail: '회의와 다음 작업을 잇는 협업', role: 'Frontend · 협업 흐름 · 캐시 설계', period: '2026.07 — 08', cover: '/images/projects/projectree/projectree-cover.png', page: 11, href: '#/projects/projectree', question: '기다림을 줄이면서도 최신 정보를 유지할 수 있을까?' },
   { title: 'Dit', detail: '개발 성향에 맞춘 프로젝트 추천', role: 'Full-stack · 추천 UX · AI 연동', period: '2026.06', cover: '/images/projects/dit/dit-cover.png', page: 12, href: '#/projects/dit', question: 'AI의 응답을 사용자가 선택할 수 있는 정보로 바꿀 수 있을까?' },
-  { title: 'Sangchu', detail: '상권 분석과 월세 예측', role: '데이터 구조화 · 모델 · Django 연동', period: 'DATA / ML', cover: '/images/projects/sangchu/sangchu-cover.png', page: 13, href: '#/projects/sangchu', question: '분석 결과를 실제 탐색과 비교에 사용할 수 있을까?' },
+  { title: 'Sangchu', detail: '상권 분석과 월세 예측', role: '데이터 구조화 · 모델 · Django 연동', period: 'DATA / ML', cover: '/images/projects/sangchu/sangchu-cover.png', page: 13, href: '#/projects/sangchu', awarded: true, question: '분석 결과를 실제 탐색과 비교에 사용할 수 있을까?' },
 ]
 
 export const workingSteps = [

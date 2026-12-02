@@ -20,8 +20,13 @@ export function Tags({ values }: { values: string[] }) {
   return <ul className="overview-tags" aria-label="사용 기술">{values.map(value => <li key={value}>{value}</li>)}</ul>
 }
 
-export function ProjectLink({ slug, children = '구현 과정 자세히 보기' }: { slug: string; children?: ReactNode }) {
-  return <a className="overview-text-link" href={`https://jszxro.github.io/#/projects/${slug}`}>{children} <span aria-hidden="true">↗</span></a>
+export function Award() {
+  return <span className="overview-award">
+    <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4.5 2.5h7v4a3.5 3.5 0 0 1-7 0v-4ZM4.5 4h-2v1a2.5 2.5 0 0 0 2 2.5m7-3.5h2v1a2.5 2.5 0 0 1-2 2.5M8 10v3m-2.5.5h5" />
+    </svg>
+    수상
+  </span>
 }
 
 export function ReaderIcon({ name }: { name: 'left' | 'right' | 'download' | 'chevron' }) {
