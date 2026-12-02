@@ -1,23 +1,83 @@
 import type { ReactNode } from 'react'
-import { portfolioSections } from '../../data/overviewStories'
+import SkillLogo from '../SkillLogo'
+import { portfolioSections, selectedProjects } from '../../data/overviewStories'
 
 export function OverviewSlide({ number, label, title, children, className = '' }: { number: number; label: string; title?: ReactNode; children: ReactNode; className?: string }) {
-  return <section className={`overview-slide ${className}`} id={`portfolio-page-${number}`} aria-label={`${number}. ${portfolioSections[number - 1].title}`} data-page={number}>
-    <header className="overview-spread-heading">
-      <div><p className="overview-eyebrow">{label}</p>{title && <h2>{title}</h2>}</div>
-      <span className="overview-wordmark">seoyoung<span>.log</span></span>
-    </header>
-    <div className="overview-spread-body">{children}</div>
-    <div className="overview-spread-footer"><span>JEONG SEOYOUNG <i> / </i> {portfolioSections[number - 1].group}</span><span>{String(number).padStart(2, '0')} <i>/ {String(portfolioSections.length).padStart(2, '0')}</i></span></div>
-  </section>
+  const section = portfolioSections[number - 1]
+  const project = selectedProjects.find(({ title: name }) => name.toUpperCase() === section.group)
+  const [, fileName] = section.title.split(' · ')
+
+  return (
+    <section className={['overview-slide', number > 1 && 'overview-file-page', className].filter(Boolean).join(' ')} id={`portfolio-page-${number}`} aria-label={`${number}. ${section.title}`} data-page={number}>
+      <header className="overview-spread-heading">
+        <div>
+          {project ? (
+            <p className="overview-file-path">
+              <span className="overview-folder-tab">{project.title}</span>
+              <span className="overview-current-file">{fileName}</span>
+            </p>
+          ) : (
+            <p className="overview-eyebrow">{label}</p>
+          )}
+          {title && <h2>{title}</h2>}
+        </div>
+        <span className="overview-wordmark">seoyoung<span>.log</span></span>
+      </header>
+      <div className="overview-spread-body">{children}</div>
+      <div className="overview-spread-footer">
+        <span>JEONG SEOYOUNG <i> / </i> {section.group}</span>
+        <span>{String(number).padStart(2, '0')} <i>/ {String(portfolioSections.length).padStart(2, '0')}</i></span>
+      </div>
+    </section>
+  )
 }
 
 export function Screen({ project, name, label, phone = false }: { project: string; name: string; label: string; phone?: boolean }) {
   return <figure className={`overview-device${phone ? ' overview-phone' : ''}`}><img src={`/images/projects/${project}/screens/${name}.png`} alt={label} loading="eager" /></figure>
 }
 
+type ProjectScreenshot = { name: string; caption: string }
+
+export function ProjectScreens({ project, primary, secondary, phone = false }: {
+  project: string
+  primary: ProjectScreenshot
+  secondary: ProjectScreenshot
+  phone?: boolean
+}) {
+  return (
+    <div className={`overview-showcase overview-showcase--${phone ? 'phone' : 'tablet'}`}>
+      {[primary, secondary].map(({ name, caption }) => (
+        <div key={name} className="overview-showcase-screen">
+          <Screen project={project} name={name} label={caption} phone={phone} />
+          <p className="overview-caption">{caption}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+
+
+
 export function Tags({ values }: { values: string[] }) {
-  return <ul className="overview-tags" aria-label="사용 기술">{values.map(value => <li key={value}>{value}</li>)}</ul>
+  return (
+    <ul className="overview-tags" aria-label="사용 기술">
+      {values.map(value => (
+        <li key={value}><SkillLogo name={value} /><span>{value}</span></li>
+      ))}
+    </ul>
+  )
+}
+
+export function ProjectContributions({ className, items }: { className: string; items: readonly string[] }) {
+  return (
+    <section className={className}>
+      <h3>담당한 일</h3>
+      <ul className="overview-contribution-list">
+        {items.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    </section>
+  )
 }
 
 export function Award() {
